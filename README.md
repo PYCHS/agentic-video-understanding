@@ -1,160 +1,113 @@
 # Watch Wisely
-### Budget-Aware Adaptive Frame Selection for Video Question Answering
 
-Most frames in a long video are not useful for answering a particular question. But if we
-sample too few frames at fixed intervals, we might miss the one short event that matters.
+**How many frames does a video question really need?** A fixed sampler chooses
+24 timestamps in advance. The adaptive controller starts with eight, lets
+the model request more from a specific time interval, and stops at 24 unique
+frames or four decisions. Both methods see images only.
 
-The idea here is simple: start with 8 frames, let the model decide where to look next, and
-stop after at most 24 frames. I want to test whether this works better than choosing all
-24 frames in advance, and whether any improvement is worth the extra model calls.
+[Six-video comparison](docs/field-test/results/scores.md) · [Round-by-round traces](docs/field-test/results/traces.json) · [Reproduce on a Mac](docs/apple.md) · [Study plan](docs/field-test/plan.md)
 
-**Work in progress. No benchmark results yet.**
-So far, the code can choose timestamps, enforce the frame and round limits, and check when
-the agent is allowed to stop. There is also a small test run using made-up inputs.
-The video reader can now return selected frames, reject repeats, and resize them to a 448-pixel
-long side. The CLIP encoder and real-model evaluation still need to be completed.
-Model decisions now have a strict JSON parser that rejects malformed requests and references
-to unseen timestamps. See [the action format](docs/actions.md).
-The [model-call wrapper](docs/model_calls.md) now limits calls and records rejected decisions.
-It has only been tested with scripted responses so far.
-The [observation session](docs/observation_session.md) connects the reader and controller.
-Failed batches leave the budget unchanged; answers cite actual decoded frame times.
-The [question runner](docs/runner.md) now connects these steps and stops on failures. Its
-draft [message builder](docs/prompts.md) pairs images with timestamps and budget rules.
-The [Qwen backend](docs/qwen_backend.md) is implemented but has only interface tests;
-real weights, processor compatibility and GPU inference remain unverified.
+## What happened on six videos
 
-The [uniform frame selector](docs/uniform_baselines.md) and
-[coarse-to-fine decoder integration](docs/coarse_to_fine.md) are implemented; the latter
-has only been tested with supplied embeddings, not a live CLIP encoder.
-[Question records](docs/results.md) preserve answers and failures without overwriting
-existing files. The [evaluation tools](evaluation/README.md) can pair saved records,
-check question/video IDs, report failure counts, and compute bootstrap intervals and
-McNemar results through a command-line interface. These tools have synthetic tests;
-no real Video-MME comparison has run, and model/config provenance remains unverified.
+Both methods got **the same two questions right**. Adaptive sampling stopped
+after eight frames on five questions, four of which it got wrong. The one multi-round
+question took more than twice as long as the fixed pass.
 
-I'm **Peng Yi Cheng (PYCHS)**. This repo builds on our NCKU Group 128 course proposal by
-劉邦佑、蔡源慶、彭以呈、部政佑. See [provenance](docs/proposal.md).
-This is an ongoing course project. The proposal is not a published paper.
+| Metric | Uniform-24 | Adaptive-24 |
+|---|---:|---:|
+| Correct answers | 2/6 | 2/6 |
+| Unique frames decoded for the model | 24.0 | 10.7 |
+| Images sent, counting repeated context | 24.0 | 14.7 |
+| Visual tokens, verified by replay | 2,688 | 1,643 |
+| Model calls | 1.00 | 1.33 |
+| Wall time on an Apple M2 | 48.6 s | 36.4 s |
 
-## What I want to find out
+All twelve runs produced valid answers. Costs in the table are per-question means. This is a feasibility check with
+[4-bit Qwen3-VL-8B](docs/apple.md) on three medium and three long Video-MME
+videos, one question per video. The sample is too small to establish
+equivalence. Every paired correctness difference was zero, so every
+bootstrap resample was also zero. The resulting zero-width interval says
+nothing about whether the methods would agree on a new video.
 
-- Does choosing where to look next help when both methods can see at most 24 frames?
-- Can the agent answer some questions with fewer frames without losing much accuracy?
-- How much extra time and how many extra model calls does it need?
-- When it gets an answer wrong, did it miss the event, look in the wrong place, or stop too early?
+![Observed times and final evidence citations for the six video pairs](docs/field-test/results/timeline.svg)
 
-## Planned setup
+### The expensive answer on video 634
 
-| Component | Planned setting |
-|---|---|
-| Main backbone | Qwen/Qwen3-VL-8B-Instruct, frozen checkpoint/processor |
-| Survey | 8 evenly spaced frames |
-| Tools | `inspect(start, end, k)` with k in {4, 8}; `answer(option, evidence)` |
-| Limits | 24 unique frames; 4 observation/decision rounds including survey |
-| Early stop | Valid option, observed evidence timestamps, no missing evidence, confidence >= 0.80 |
-| Inputs | Timestamped image-text pairs, 448-pixel long side; no audio/subtitles |
-| Comparators | Uniform-8/16/24; fixed CLIP ViT-B/32 coarse-to-fine 8+16 |
-| Ablation | Always-use-24 adaptive selection |
-| Dataset | Target 100 screened Video-MME questions, balanced medium/long when available |
-| Sensitivity | Fixed 20-question pilot, Qwen2.5-VL-7B-Instruct, Uniform-24 vs Adaptive-24 |
+On question 634-1, the model requested eight more frames from 10–20 seconds
+and another eight from 1,258–1,486 seconds. Each call included all the images
+seen so far. That made **8 + 16 + 24 = 48 image presentations**, twice
+the fixed pass. Total time was 118.1 seconds versus 51.2 seconds.
 
-The 0.80 confidence threshold is just a rule for stopping. It does not mean the model has
-an 80% chance of being right.
+The final answer cited the same frame at 1,029.46 seconds that the model
+had picked in its first round. The extra views might have helped it rule out
+alternatives, but the citation alone cannot show that. The first request
+also matches the interval in the example prompt, a potential source of bias.
 
-## How it works
+### A one-character prompt check
 
-```mermaid
-flowchart LR
-  V[Video and question] --> D[Timestamp sampler and decoder]
-  D --> S[8-frame survey]
-  S --> M[Fixed VLM with evidence memory]
-  M --> C[Validated decision and budget controller]
-  C -->|inspect interval: 4 or 8 new frames| D
-  C -->|answer or forced limit| A[Option and timestamp evidence]
-  C --> L[Per-round JSONL trace]
-  A --> E[Paired evaluation and failure analysis]
-```
+The first three pairs all produced B, which was also the option in the
+JSON example. For a [post-hoc diagnostic](docs/field-test/example-check.md),
+the same model saw the same eight first-round frames again with only the
+example option changed from B to D.
 
-Only selected frames reach the VLM, never the complete video. See [architecture](docs/architecture.md),
-[evaluation](evaluation/README.md), and [reproducibility](docs/reproducibility.md).
+The first proposed choice changed on **three of six questions**.
+Two switched directly from B to D. All six responses parsed successfully.
+These are [first-round decisions](docs/field-test/results/letter-check.json),
+including tentative choices made while requesting more frames. The original
+scores above are unchanged. Before a larger study, test a letter-free schema
+on a separate development set and freeze it before scoring.
 
-## Batch inference and evaluation
+## What counts as evidence?
 
-The [experiment runner](docs/experiment.md) now connects local question manifests,
-Qwen inference, Adaptive-24 / always-24 and Uniform-8/16/24, per-question records,
-run provenance and paired accuracy/cost reporting. It includes CPU integration tests;
-real Qwen GPU inference and Video-MME results remain pending.
+The controller sorts frames by presentation time and assigns a one-based
+ID to each image in the current prompt. A citation must refer to a displayed
+image. The reader maps it back to the exact decoded timestamp. This check
+can catch a nonexistent citation. It cannot tell whether a real image
+actually supports a claim.
 
-See `examples/questions.json` and `examples/qwen-settings.json` for input templates.
-The revision and video placeholders must be replaced before use.
+An early answer requires at least one valid citation, no stated gap in the
+evidence and self-reported confidence of at least 0.80. Confidence is a
+stopping heuristic. Invalid actions fail the question without a retry.
+A forced final answer may acknowledge missing evidence. All failures
+count as incorrect.
 
-## Quick start: CPU-only foundation
+## Reproduce
 
-Python 3.11 or 3.12 is recommended. No model weights, GPU, or dataset are needed.
+The committed [trace](docs/field-test/results/traces.json) contains the
+observation times and outcomes. Run these checks on Python 3.11+ without
+downloading any videos or weights.
 
 ```sh
 python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
-# PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -e ".[test]"
+source .venv/bin/activate
+python -m pip install -e '.[video,test,stats-test]'
 python -m pytest tests -q
-python scripts/smoke.py
-python scripts/check_configs.py
+python -m evaluation.verify_public
 ```
 
-The smoke command prints a **synthetic controller trace**, not a model answer or research result.
-Inference dependencies are a separate, unvalidated [environment skeleton](requirements/inference.txt).
-Successful unit tests do not establish model or dataset compatibility.
+To rerun inference, use the [Apple Silicon instructions](docs/apple.md).
+The [pinned input index](docs/field-test/files.json) lets the downloader fetch
+only the requested MP4 entries from the archive and verify each SHA-256 digest.
+Video and annotation files stay local. The [run metadata](docs/field-test/results/run.json)
+record model-file digests because the checkpoint was loaded from a local
+directory. The upstream snapshot is
+[defcdea7](https://huggingface.co/mlx-community/Qwen3-VL-8B-Instruct-4bit/tree/defcdea7cc7a4b0858fea563cbbce171d328e457).
+Visual token totals come from [replaying the inputs](docs/field-test/results/replayed.json)
+through the processor and checking the saved prompt lengths.
 
-To try the video reader and run its tests, install `python -m pip install -e ".[video]"`.
-See [reading frames](docs/video_reader.md) for an example and current limits. Use the video
-and test extras together (`.[video,test]`) for reader tests. To match CI, install
-`.[video,test,stats-test]`; this also enables the SciPy/NumPy reference comparisons.
-Without the statistics extra, those reference tests are skipped.
+## Scope and authorship
 
-## Repository layout
+This implementation builds on the [NCKU Group 128 course proposal](docs/proposal.md)
+by 劉邦佑、蔡源慶、彭以呈 and 部政佑. Yi-Cheng Peng (PYCHS) maintains
+this repository. Codex assisted with implementation, tests, local inference
+and analysis. This repository reports a small engineering study.
 
-```text
-src/watch_wisely/  sampling, controller, backend interface, trace schema
-configs/          protocol settings and pilot specification (JSON)
-scripts/          offline checks and synthetic smoke run
-evaluation/       saved-result validation, comparison CLI and statistics
-docs/             architecture, provenance, reproducibility, data screening
-requirements/     optional inference environment skeleton
-tests/            budget, rejection, evidence and sampling invariants
-```
+The six questions were selected by file size and duration group before inference.
+They have no independent visual-only review. Some may require narration.
+The original [100-question plan](configs/main.json) requires two reviewers,
+a full baseline comparison, and a separate 20-question sensitivity check
+with Qwen2.5-VL. Those experiments remain open. The [review workflow](docs/data_screening.md)
+and [Transformers runner](docs/experiment.md) are available for follow-up.
 
-## Results (not run yet)
-
-| Method | Frame ceiling | Accuracy | Mean frames | Latency / tokens |
-|---|---:|---|---|---|
-| Uniform-8 | 8 | pending | pending | pending |
-| Uniform-16 | 16 | pending | pending | pending |
-| Uniform-24 | 24 | pending | pending | pending |
-| Fixed CLIP coarse-to-fine | 24 | pending | pending | pending |
-| Adaptive-24 | 24 | pending | pending | pending |
-| Adaptive always-use-24 | 24 | pending | pending | pending |
-
-I'll count it as an accuracy gain only if the paired 95% confidence interval is entirely above
-zero. For similar accuracy with fewer frames, the lower bound must be at least -2 percentage
-points and the average frame count must be lower. If neither happens, that is still a result
-to report.
-
-## Development
-
-[ROADMAP.md](ROADMAP.md) lists the next steps. I plan to build this a piece at a time and check
-each piece before moving on. Next is validating the connected pipeline on a real model and checking its processor
-against the draft image-and-text messages.
-
-## Primary resources
-
-- [Qwen3-VL model card](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct)
-- [Qwen3-VL implementation](https://github.com/QwenLM/Qwen3-VL)
-- [Video-MME benchmark](https://github.com/MME-Benchmarks/Video-MME)
-- [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32)
-- [Qwen2.5-VL pilot backbone](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct)
-
-Model and dataset licenses remain separate. No weights, videos, or credentials are included.
-A code redistribution license has not yet been selected by the team.
-
+Video-MME, Qwen and CLIP retain their respective terms. The repository
+contains no benchmark videos, reference answer keys or model weights.

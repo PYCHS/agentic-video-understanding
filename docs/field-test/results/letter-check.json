@@ -1,0 +1,44 @@
+{
+  "example_before": "B",
+  "example_after": "D",
+  "variant_sha256": "2fa88a02b4cf482728b2533709494ee632c13186123623dc19935fdd17869adc",
+  "first_round_only": true,
+  "rows": [
+    {
+      "question_id": "496-1",
+      "old": "B",
+      "new": "D",
+      "action": "answer"
+    },
+    {
+      "question_id": "647-1",
+      "old": "B",
+      "new": "D",
+      "action": "answer"
+    },
+    {
+      "question_id": "314-1",
+      "old": "B",
+      "new": "C",
+      "action": "answer"
+    },
+    {
+      "question_id": "634-1",
+      "old": "C",
+      "new": "C",
+      "action": "inspect"
+    },
+    {
+      "question_id": "522-1",
+      "old": "D",
+      "new": "D",
+      "action": "answer"
+    },
+    {
+      "question_id": "673-1",
+      "old": "B",
+      "new": "B",
+      "action": "answer"
+    }
+  ]
+}
