@@ -6,13 +6,14 @@ from pathlib import Path
 from time import perf_counter
 
 from .actions import parse_decision
-from .baselines import observe_uniform
+from .baselines import observe_coarse_to_fine, observe_uniform
 from .calls import CallRecord
 from .prompts import SYSTEM_PROMPT, make_message_builder
 from .results import write_question_result
 from .runner import Observation, RunResult, run_question
 
-METHODS = ('Adaptive-24', 'Adaptive-always-24', 'Uniform-8', 'Uniform-16', 'Uniform-24')
+METHODS = ('Adaptive-24', 'Adaptive-always-24', 'Uniform-8', 'Uniform-16', 'Uniform-24',
+           'CLIP-C2F-24')
 
 
 @dataclass(frozen=True)
@@ -63,14 +64,21 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
-def run_uniform(reader, backend, question, options, count):
-    """One answer call with the same strict evidence parser, no adaptive stop rule."""
+def run_fixed(reader, backend, question, options, observe):
+    """One answer call over a fixed frame set, with the same strict evidence parser.
+
+    `observe(reader)` returns an object with .frames and optional timing attributes
+    (selection_latency_ms, encoder_latency_ms). No adaptive stop rule, no retries.
+    """
     started = perf_counter()
     calls, observations = [], []
     stage = 'survey'
+    selection = None
     try:
-        observed = observe_uniform(reader, count)
+        observed = observe(reader)
         frames = observed.frames
+        selection = {key: getattr(observed, key) for key in
+                     ('selection_latency_ms', 'encoder_latency_ms') if hasattr(observed, key)}
         observations.append(Observation(1, tuple(f.frame_id for f in frames),
                             tuple(f.requested_s for f in frames),
                             tuple(f.timestamp_s for f in frames)))
@@ -108,18 +116,28 @@ def run_uniform(reader, backend, question, options, count):
                       not candidate.missing_evidence.strip() and candidate.confidence >= .8,
                       unique_frames=len(frames), rounds=1)
         return RunResult('answered', answer, None, None, tuple(calls), tuple(observations),
-                         (perf_counter()-started)*1000)
+                         (perf_counter()-started)*1000, selection)
     except Exception as exc:
         return RunResult('failed', None, f'{type(exc).__name__}: {exc}', stage,
-                         tuple(calls), tuple(observations), (perf_counter()-started)*1000)
+                         tuple(calls), tuple(observations), (perf_counter()-started)*1000,
+                         selection)
+
+
+def run_uniform(reader, backend, question, options, count):
+    return run_fixed(reader, backend, question, options,
+                     lambda r: observe_uniform(r, count))
 
 
 def execute(questions, backend, output, *, run_id, methods, provenance,
-            reader_factory=None, synthetic=False):
+            reader_factory=None, synthetic=False, encode_images=None, resume=False):
     """Exclusive output directory, stable filenames, full failure denominator.
 
     One model is reused. Readers are isolated by method; failed questions are saved
     and execution continues. A failed output publication aborts the batch.
+
+    With resume=True an existing output directory is continued only if its run.json is
+    byte-identical to the metadata computed now (same code, packages, manifest, videos,
+    settings); finished question/method records are kept and never re-run or replaced.
     """
     if not isinstance(run_id, str) or not run_id.strip():
         raise ValueError('run_id must be nonempty text')
@@ -129,6 +147,10 @@ def execute(questions, backend, output, *, run_id, methods, provenance,
         raise ValueError('synthetic must be boolean')
     if not questions or len({q.question_id for q in questions}) != len(questions):
         raise ValueError('questions must be nonempty with unique IDs')
+    if 'CLIP-C2F-24' in methods and encode_images is None:
+        raise ValueError('CLIP-C2F-24 needs an image encoder (encode_images)')
+    if type(resume) is not bool:
+        raise ValueError('resume must be boolean')
     if reader_factory is None:
         from .video import VideoReader
         reader_factory = VideoReader
@@ -139,15 +161,28 @@ def execute(questions, backend, output, *, run_id, methods, provenance,
                     questions=[dict(question_id=q.question_id, video_id=q.video_id) for q in questions])
     encoded = json.dumps(metadata, indent=2, allow_nan=False) + '\n'
     output = Path(output)
-    output.mkdir(parents=True, exist_ok=False)
-    (output / 'run.json').write_text(encoded, encoding='utf-8')
+    if resume and output.exists():
+        existing = (output / 'run.json').read_text(encoding='utf-8')
+        if existing != encoded:
+            raise ValueError('cannot resume: run.json differs from the current inputs/code')
+    else:
+        output.mkdir(parents=True, exist_ok=False)
+        (output / 'run.json').write_text(encoded, encoding='utf-8')
     counts = {'answered': 0, 'failed': 0}
     for index, question in enumerate(questions):
         for method in methods:
+            target = output / method / f'{index:06d}.json'
+            if resume and target.exists():
+                status = json.loads(target.read_text(encoding='utf-8'))['result']['status']
+                counts[status] += 1
+                continue
             started = perf_counter()
             try:
                 reader = reader_factory(question.video_path)
-                if method.startswith('Uniform-'):
+                if method == 'CLIP-C2F-24':
+                    result = run_fixed(reader, backend, question.question, question.options,
+                                       lambda r: observe_coarse_to_fine(r, encode_images))
+                elif method.startswith('Uniform-'):
                     result = run_uniform(reader, backend, question.question, question.options,
                                          int(method.split('-')[1]))
                 else:
@@ -160,7 +195,7 @@ def execute(questions, backend, output, *, run_id, methods, provenance,
             result = replace(result, wall_latency_ms=(perf_counter()-started)*1000)
             if sha256_file(question.video_path) != hashes[str(question.video_path)]:
                 raise ValueError('video changed during experiment; discard this run')
-            write_question_result(output / method / f'{index:06d}.json', result,
+            write_question_result(target, result,
                 run_id=run_id, question_id=question.question_id, video_id=question.video_id,
                 method=method, synthetic=synthetic)
             counts[result.status] += 1

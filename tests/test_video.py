@@ -110,9 +110,49 @@ class VideoTests(unittest.TestCase):
                 self.assertEqual(frame.image.getpixel((0, 0)), (255, 0, 0))
                 self.assertLessEqual(frame.timestamp_s, frame.requested_s)
 
+    def make_h264(self, frames=240, fps=24, gop=48, bframes=2):
+        """Inter-coded clip with B-frames; frame i is a unique grey level."""
+        path = Path(self.tmp.name)/"inter.mp4"
+        with av.open(str(path), "w") as out:
+            stream = out.add_stream("libx264", rate=fps)
+            stream.width, stream.height = 64, 48
+            stream.pix_fmt = "yuv420p"
+            stream.options = {"g": str(gop), "bf": str(bframes), "crf": "0", "preset": "ultrafast"}
+            for i in range(frames):
+                frame = av.VideoFrame.from_image(Image.new("RGB", (64,48), (i, i, i)))
+                for packet in stream.encode(frame):
+                    out.mux(packet)
+            for packet in stream.encode():
+                out.mux(packet)
+        return path
+
+    def test_seek_path_matches_full_scan_on_inter_coded_video(self):
+        path = self.make_h264()
+        reader = VideoReader(path)
+        self.assertIsNotNone(reader._pts, "packet index should be usable for this clip")
+        self.assertEqual(len(reader.timestamps), 240)
+        # Timestamps from packets equal those from a full decode.
+        decoded_times, decoded_end = reader._index_by_decoding()
+        self.assertEqual(reader.timestamps, tuple(t-decoded_times[0] for t in decoded_times))
+        self.assertAlmostEqual(reader.duration_s, decoded_end-decoded_times[0])
+        requested = [0.0, 0.01, 1.3, 1.31, 4.99, 9.9, 7.2, 2.0]
+        requested = [t for t in requested if t < reader.duration_s]
+        calls = []
+        original = reader._read_by_scanning
+        reader._read_by_scanning = lambda ids: calls.append(ids) or original(ids)
+        fast = reader.read([0, 1.3, 4.99, 9.9, 7.2, 2.0])
+        self.assertEqual(calls, [], "seek path should not fall back to a full scan")
+        slow_ids = tuple(f.frame_id for f in fast)
+        slow = original(slow_ids)
+        for frame in fast:
+            self.assertEqual(frame.image.tobytes(), slow[frame.frame_id].tobytes())
+            # Grey level encodes the frame index (allow tiny codec error at crf 0).
+            self.assertLessEqual(abs(frame.image.getpixel((5, 5))[0]-frame.frame_id), 2)
+
     def test_resize_portrait_square_and_rgb(self):
         for size, expected in [((30,60),(224,448)), ((12,12),(448,448)),
                                ((1000,333),(448,149))]:
             result = resize_frame(Image.new("L",size))
             self.assertEqual(result.size, expected)
             self.assertEqual(result.mode, "RGB")
+

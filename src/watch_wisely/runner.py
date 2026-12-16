@@ -25,6 +25,9 @@ class RunResult:
     calls: tuple[CallRecord, ...]
     observations: tuple[Observation, ...]
     wall_latency_ms: float
+    # Frame-selection costs for fixed-frame methods (decode/selection and CLIP encoder
+    # milliseconds); null for adaptive runs, whose decoding is inside wall latency.
+    selection: dict | None = None
 
 
 def run_question(reader: FrameReader, backend: Backend,
@@ -67,3 +70,4 @@ def run_question(reader: FrameReader, backend: Backend,
         return RunResult("failed", None, f"{type(exc).__name__}: {exc}", stage,
                          tuple(caller.records), tuple(observations),
                          (perf_counter()-started)*1000)
+
