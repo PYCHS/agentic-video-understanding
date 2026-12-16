@@ -1,19 +1,29 @@
-# Video-MME screening and manifest
+# Preparing the proposed Video-MME study
 
-Obtain data through the official benchmark distribution and comply with its terms. Do not
-commit videos or copied benchmark content. Reference stable question/video IDs and source
-revision in manifests; keep local paths in ignored data/.
+The six-video feasibility check uses a convenience sample. Keep its scores
+out of formal evaluation. Before examining any new predictions, use the
+official annotations to prepare two independent human reviews.
 
-Planned reviewer columns: `question_id, video_id, duration_group, reviewer_id,
-silent_visual_answerable, brief_event_dependent, evidence_start_s, evidence_end_s,
-exclusion_reason`. Review independently before reconciliation. Report separate Cohen's kappa
-for answerability and brief-event labels; undefined kappa remains undefined with counts.
+```sh
+python -m evaluation.videomme sheet --annotations data/annotations.parquet --out data/review.csv
+python -m evaluation.videomme kappa --a data/reviewer-a.csv --b data/reviewer-b.csv
+python -m evaluation.videomme freeze --annotations data/annotations.parquet \
+  --reconciled data/reconciled.csv --seed 128 --pilot-overlap forbid --out data/selection.json
+python -m evaluation.videomme build --annotations data/annotations.parquet \
+  --selection data/selection.json --videos-dir data/videos --out-dir data/main
+```
 
-Freeze reconciled IDs, strata, inclusion status, rationale and evidence intervals before
-method comparison. Record file SHA-256 and dataset revision. Keep gold answers out of
-model prompts and selection policies. Identify development/pilot questions before tuning;
-never tune against scored outcomes. The proposal leaves pilot overlap unspecified: decide
-and document it before freezing.
+Use a blank copy of the sheet per reviewer, with one distinct reviewer ID
+on each. Hide answer keys, model predictions and the other review. Mark
+silent visual answerability first. For an answerable question, mark brief
+dependence only when decisive evidence lies within one contiguous interval
+of at most ten seconds. Record the interval and reasons for exclusions.
+Never infer a person's review from a model prediction.
 
-If fewer than 100 eligible questions exist, report achieved counts/reasons without relaxing
-criteria based on model performance. No sample IDs or reviewer scores are fabricated here.
+Agreement for answerability uses all joint ratings. Brief-event agreement
+uses questions both reviewers judged visually answerable. Report both
+denominators and counts. Kappa is undefined when chance agreement is one.
+Reconcile disagreements only after computing agreement. Record the input
+revision and hold out questions used to debug or tune the pipeline.
+The example uses disjoint pilot IDs. Choose the overlap policy before
+selection. Publish achieved sample counts, including any shortfalls.

@@ -1,10 +1,9 @@
 # Running and reviewing an experiment
 
-The batch runner connects the existing decoder, adaptive controller, Qwen adapter,
-strict response parser and saved-result evaluation. It supports Adaptive-24,
-Adaptive-always-24 and Uniform-8/16/24. Real Qwen weights and Video-MME have **not**
-been run as part of this implementation. CLIP and the alternate pilot backbone
-are not supported by this command yet.
+This page covers the Transformers runner. For the measured quantized Mac
+experiment use [the MLX instructions](apple.md). Both runners support Uniform-8,
+Uniform-16, Uniform-24, Adaptive-24, Adaptive-always-24 and CLIP-C2F-24.
+The CUDA configuration and second-backbone proposal have no published scores here.
 
 ## 1. Prepare inputs
 
@@ -67,15 +66,13 @@ Their prompt contexts differ by method, so this is not a token-matched experimen
 The command returns 1 if any question fails, 0 otherwise. Invalid inputs or model
 loading failures abort execution. A question decode/generation/validation failure
 is recorded and the next question still runs; failed questions receive no retries.
-Existing output directories are refused. Interrupted runs remain incomplete and
-should be rerun into a new directory. Results publish per question without
-replacement; an in-flight GPU call is not crash-recoverable. There is no inference
-timeout or automatic OOM recovery yet.
+Existing output directories require an explicit resume. Results publish per question without
+replacement; an in-flight GPU call is not crash-recoverable. There is no automatic OOM retry.
 
 Whole-question latency includes reader initialization and decoding, prompt building,
 generation and validation. It excludes input hashing, model loading and result
 publication. Source hashes include all package modules; package versions are recorded,
-but GPU driver/CUDA versions and hardware still need a separate environment record.
+along with available CUDA and GPU inventory.
 
 ## 4. Compare, retaining every question
 
@@ -94,19 +91,10 @@ remains available for comparisons between different runs. Missing measurements
 remain unknown, never zero. Costs include failures; observed-frame counts omit a
 batch that failed before committing its observations.
 
-## Application wording
+## Additional controls
 
-An implementation-only CV bullet (use after reviewing and understanding the code):
-
-> Developed a budget-constrained video question-answering pipeline integrating
-> Qwen3-VL, adaptive temporal inspection, timestamp-grounded evidence validation,
-> and reproducible evaluation against fixed-frame baselines.
-
-Until real inference is validated, label the project **in progress** and do not
-claim improved accuracy, frame savings, a completed benchmark or a publication.
-The original four-person course proposal and this repository's implementation
-work must retain their separate attribution in `docs/proposal.md`.
-
-To finish the empirical study: validate one real GPU question first; freeze the
-checkpoint, environment and prompts; run the screened pilot and main question
-sets; inspect failures; report the measured paired effects even if negative.
+For CLIP-C2F-24 set `--clip-revision` to a full commit SHA and supply the
+OpenAI CLIP ViT-B/32 weights. Use `--resume` on an interrupted run only
+when the metadata, source and inputs still match. A completed failure is a
+measurement and is never rerun. The optional `timeout_s` uses Transformers'
+generation time limit and does not interrupt a blocked native call.

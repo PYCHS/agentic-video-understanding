@@ -27,6 +27,17 @@ python -m pip install -e '.[video,test,stats-test]' -r requirements/apple.txt
 python -m pytest tests -q
 ```
 
+To run the whole sequence, including the separate short-clip check, input
+replay and example-letter diagnostic, use the command below from a fresh
+checkout. It downloads about 6.2 GB plus dependencies. Review the dataset
+and model terms before running it. Cached files are checked before reuse.
+
+```sh
+bash scripts/reproduce_apple.sh --download
+```
+
+## Run individual steps instead
+
 Obtain the annotations and the first video archive from the
 [pinned dataset](https://huggingface.co/datasets/lmms-lab/Video-MME/tree/ead1408f75b618502df9a1d8e0950166bf0a2a0b)
 under its terms. Use the parquet file in videomme/ and MP4 files inside
@@ -59,3 +70,13 @@ text. Review any additional artifacts manually before sharing. The timing
 includes decoding and inference, excludes loading weights, and depends on
 device load. Input tokens include the visual prompt. A missing standalone
 visual token count is left null.
+
+## Validate token costs
+
+The model runner records input length. To independently recover the image
+tokens, `evaluation.replay_inputs` decodes the original frames, replays each
+saved action, renders the chat template and counts image-pad IDs. It checks
+each prompt length and final controller state against the original trace.
+The replay does not call the language model. Use the commands in
+[scripts/reproduce_apple.sh](../scripts/reproduce_apple.sh) to run this check
+and the separate, model-based letter diagnostic.

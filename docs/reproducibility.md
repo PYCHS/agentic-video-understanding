@@ -1,6 +1,8 @@
-# Reproducibility checklist
+# Reproducibility checklist for the proposed full study
 
-The CPU foundation has no runtime dependencies. Inference requirements are intentionally
+For the completed local feasibility test, see [Apple Silicon instructions](apple.md) and the [selection protocol](field-test/plan.md).
+
+The core controller has no runtime dependencies. CUDA inference requirements remain
 unlocked until hardware compatibility is tested. They are not a validated experimental
 environment. Consult the official model resources linked in README.
 
@@ -14,8 +16,7 @@ Before scoring, commit a preregistration record with:
 - Call/retry bounds, failure handling, warmups, cache policy and latency boundaries.
 - Bootstrap settings, pairing unit, exclusions, pilot overlap and primary/secondary tests.
 
-Initial configs contain nulls for unknown values. A future scored runner must reject incomplete
-preregistration. The current config checker checks proposal constants only.
+Initial configs contain nulls for unknown values. The optional --prereg check rejects incomplete settings. The current config checker checks proposal constants only.
 
 Save immutable per-question traces and metadata under ignored runs/. Connect reports to
 predictions and source commit by hashes. Publish derived results only after verifying
