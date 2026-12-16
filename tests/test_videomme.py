@@ -99,3 +99,18 @@ class VideoMmeTests(unittest.TestCase):
         self.assertEqual(len(load_questions(paths[0])), 4)
         with self.assertRaises(FileExistsError):
             build_manifests(self.ann, selection, videos, self.root/'manifests')
+    def test_brief_kappa_uses_only_shared_visual_ratings(self):
+        a = self.review('first', lambda _: True)
+        b = self.review('second', lambda q: q['question'] != 'Q0?')
+        result = kappa_report(a, b)
+        self.assertEqual(result['brief_event_dependent']['n'], 11)
+        with self.assertRaisesRegex(ValueError, 'distinct reviewer'):
+            kappa_report(a, a)
+
+    def test_invalid_interval_does_not_pass_screening(self):
+        a = self.review('r', lambda _: True)
+        data = a.read_text()
+        for bad in ('10,21', '10,nan', '15,10', '10,'):
+            a.write_text(data.replace('10,15', bad))
+            with self.assertRaisesRegex(ValueError, 'interval'):
+                read_reviews(a)

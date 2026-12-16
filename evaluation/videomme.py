@@ -14,6 +14,7 @@ inference manifest, only in the separate scoring manifest.
 import argparse
 import csv
 import hashlib
+import math
 import json
 import os
 from pathlib import Path
@@ -97,17 +98,25 @@ def _flag(value, column, qid):
 
 def read_reviews(path):
     reviews = {}
-    for row in csv.DictReader(open(path, encoding='utf-8', newline='')):
-        qid = row['question_id']
-        if qid in reviews:
-            raise ValueError(f'duplicate review row for {qid}')
+    with open(path, encoding='utf-8-sig', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    for row in rows:
+        qid = row['question_id'].strip()
+        if not qid or qid in reviews:
+            raise ValueError(f'empty or duplicate review row for {qid}')
+        visual = _flag(row['silent_visual_answerable'], 'silent_visual_answerable', qid)
+        brief = _flag(row['brief_event_dependent'], 'brief_event_dependent', qid) if visual else None
+        start, end = (float(row[k]) if (row.get(k) or '').strip() else None
+                      for k in ('evidence_start_s', 'evidence_end_s'))
+        if (start is None) != (end is None) or (start is not None and not (0 <= start < end < math.inf)):
+            raise ValueError(f'{qid}: invalid evidence interval')
+        if brief and (start is None or end - start > 10):
+            raise ValueError(f'{qid}: brief events need a positive evidence interval of at most 10 s')
         reviews[qid] = dict(
-            video_id=row['video_id'], duration_group=row['duration_group'].strip().lower(),
-            silent_visual_answerable=_flag(row['silent_visual_answerable'], 'silent_visual_answerable', qid),
-            brief_event_dependent=_flag(row['brief_event_dependent'], 'brief_event_dependent', qid)
-                if row['silent_visual_answerable'].strip().lower() in _TRUE else False,
-            evidence_start_s=float(row['evidence_start_s']) if row.get('evidence_start_s', '').strip() else None,
-            evidence_end_s=float(row['evidence_end_s']) if row.get('evidence_end_s', '').strip() else None,
+            video_id=row['video_id'].strip(), duration_group=row['duration_group'].strip().lower(),
+            reviewer_id=(row.get('reviewer_id') or '').strip(),
+            silent_visual_answerable=visual, brief_event_dependent=brief,
+            evidence_start_s=start, evidence_end_s=end,
             exclusion_reason=(row.get('exclusion_reason') or '').strip())
     return reviews
 
@@ -131,8 +140,17 @@ def kappa_report(path_a, path_b):
     common = sorted(set(a) & set(b))
     if set(a) != set(b):
         raise ValueError(f'reviewers rated different questions ({len(set(a)^set(b))} differ)')
-    return {label: cohen_kappa([a[q][label] for q in common], [b[q][label] for q in common])
-            for label in LABELS}
+    ids = [{r["reviewer_id"] for r in table.values()} for table in (a, b)]
+    if any(len(group) != 1 or "" in group for group in ids) or ids[0] == ids[1]:
+        raise ValueError("expected one distinct reviewer ID per sheet")
+    if any(a[q][k] != b[q][k] for q in common for k in ("video_id", "duration_group")):
+        raise ValueError("reviewers disagree on video identity or duration group")
+    # Excluded questions carry no brief-event label. Counting them as joint
+    # negatives would inflate agreement.
+    both = [q for q in common if a[q][LABELS[0]] and b[q][LABELS[0]]]
+    return {label: (cohen_kappa([a[q][label] for q in subset], [b[q][label] for q in subset])
+                    if subset else {"n": 0, "kappa": None, "counts": {}})
+            for label, subset in zip(LABELS, (common, both))}
 
 
 def _rank(seed, qid):
