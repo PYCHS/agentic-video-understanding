@@ -17,11 +17,10 @@ an answer was forced, status, error reason, raw response, reported token counts,
 latency and measured wall time. Missing backend responses and measurements remain null.
 The wall timer includes generation and checking, but not video decoding. Records live in
 memory until `write_trace(Path(...))` writes a question-specific JSONL file. Existing files
-are never overwritten. This is not crash-safe logging yet; the future runner needs run and
-question IDs, prompt/config hashes and incremental persistence.
+are never overwritten. The experiment runner persists each completed question with its run ID. Individual calls are held in memory until then.
 
 This wrapper does not build prompts, execute inspections, reconcile requested/decoded
-timestamps, or load Qwen. The future agent loop must decode and validate a batch before
+timestamps, or load Qwen. The observation session decodes and validates a batch before
 committing it to the controller. Stop the question if that downstream step fails; do not
 create another caller to bypass the limit. Backend adapters must not hide internal retries.
 Timeouts and cancellation also belong to backend/runner integration; a call-count limit

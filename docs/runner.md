@@ -7,8 +7,8 @@ question. There are no repair calls, including after a bad final response or a d
 
 The message builder receives the session and previous call records. It can use all selected
 images, actual timestamps, remaining budget and response history. A real multimodal prompt
-builder is available in prompts.py, but has not been frozen or tested with Qwen. The builder is trusted application code and
-must not mutate the session. The backend still needs a real Qwen adapter.
+builder is available in prompts.py. See [the MLX adapter](apple.md) for the tested variant. The builder is trusted application code and
+must not mutate the session. The backend is supplied by the caller.
 
 RunResult contains the answer or failure stage/reason, every attempted model call, each
 successful batch's frame IDs and requested/actual times, and wall time. A valid inspection
@@ -17,9 +17,7 @@ is failed at the apply stage with no new observation committed. It never becomes
 Survey failures make no model calls. Prompt construction failures also stop before generation.
 
 Wall time covers the survey, prompts, model calls and subsequent reads, but excludes reader
-construction/indexing performed before run_question. Include indexing separately in future
-end-to-end reports. Records currently remain in memory; durable traces, run/question IDs,
-environment hashes, timeouts and cancellation still need work.
+construction/indexing performed before run_question. The experiment runner includes indexing in question latency and saves one record per method and question. Interrupted calls cannot be resumed mid-generation.
 
 Tests use a synthetic frame timeline and scripted replies. They cover inspect-to-answer,
 decode collisions, always-use-24, malformed terminal responses and early failures. These

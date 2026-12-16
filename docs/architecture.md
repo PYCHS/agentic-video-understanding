@@ -1,16 +1,16 @@
 # Architecture and implementation boundary
 
-## Present foundation
+## Execution paths
 
 `sampling.py` implements midpoint sampling and the fixed baseline's selection from supplied
 embeddings. `controller.py` enforces timestamps, batches, budget, rounds and stopping.
-`backend.py` defines a future adapter interface; `tracing.py` writes JSONL records.
+`backend.py` defines the adapter interface; `tracing.py` writes JSONL records.
 `video.py` reads selected frames from local videos and checks decoded-frame collisions.
 `actions.py` checks model JSON, action fields and observed evidence without mutating state.
 `calls.py` limits backend attempts and records responses/rejections under a zero-retry policy.
 `runner.py` connects observations and decisions with an injected message builder/backend.
 `qwen.py` implements a model adapter, validated only with interface doubles so far.
-Real inference, frozen multimodal prompts and a benchmark runner remain pending.
+The [MLX adapter](apple.md) runs a quantized model on real clips. The two paths use different citation formats.
 `prompts.py` supplies a draft image/text builder; see [prompt notes](prompts.md).
 The [observation session](observation_session.md) connects the reader/controller with batch
 rollback and actual-time evidence. See [runner](runner.md) for the tested loop and its limits.
@@ -18,7 +18,7 @@ See [model calls](model_calls.md) for the current limits and logging boundary.
 See [action format](actions.md) for the parser contract and remaining integration work.
 See [video reader](video_reader.md) for its timestamp convention and limits.
 
-## Planned execution
+## Execution
 
 1. Return only requested frames. Map them to stable decoded frame IDs; reject batches
    that collide after decoding. Never silently duplicate frames or reduce batch size.
@@ -41,7 +41,7 @@ See [video reader](video_reader.md) for its timestamp convention and limits.
 Midpoint timestamps and a 1-microsecond duplicate tolerance are initial choices, not explicit
 proposal requirements. The reader additionally compares actual frame IDs. Too-short clips
 need a predeclared exclusion/failure rule. The session now handles reader/controller integration.
-Call accounting currently covers the backend interface, not a live model adapter.
+The MLX adapter records every generation and its total token counts.
 
 Evidence sufficiency is structural: membership does not establish that an image truly supports
 an answer. Forced answers retain low confidence or unresolved evidence; empty evidence is
@@ -58,12 +58,12 @@ cosine distances, choose the largest-distance interval, and add 16 interior unif
 Ties select the earliest interval. No question-conditioned CLIP ranking or adaptive replanning.
 The 16-frame batch belongs to this baseline, not the agent tool.
 The [decoder integration](coarse_to_fine.md) is implemented with an injected encoder;
-real frozen CLIP inference remains pending.
+a frozen CLIP encoder was exercised separately on the short clip.
 
 Completed runner outputs can be [saved as question records](results.md), including failures.
 Per-round recovery and frozen-run provenance checks remain pending.
 
-## Logging contract
+## Logging targets for the full study
 
 Per call: run/question/video ID, method, backbone/revision, raw response/action, validation
 outcome, round, requested and resolved timestamps/frame IDs, cumulative unique frames,

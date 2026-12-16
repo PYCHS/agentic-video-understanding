@@ -23,7 +23,7 @@ or see the [CUDA path](experiment.md).
 ```sh
 python3.13 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[video,test,stats-test]' -r requirements/apple.txt
+python -m pip install -e '.[video,test,stats-test]' -r requirements/apple-lock.txt
 python -m pytest tests -q
 ```
 

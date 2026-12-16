@@ -17,6 +17,4 @@ returning. `selection_latency_ms` includes that time plus both decoding batches
 and selection checks. Do not add the two values together. Initial reader indexing,
 encoder loading and VLM inference are outside this measurement.
 
-The callback boundary is tested with synthetic embeddings. The frozen CLIP
-ViT-B/32 adapter, its preprocessing/revisions, real inference and baseline answer
-prompts are still pending. This is not a measured CLIP benchmark result.
+The frozen CLIP ViT-B/32 adapter was checked on a real short clip. The six-pair study compares only uniform and adaptive selection. It makes no CLIP accuracy claim.

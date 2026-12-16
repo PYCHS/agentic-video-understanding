@@ -29,8 +29,7 @@ than a guess based on an audio track or average frame rate.
 Two requests that land on the same frame are rejected, as are already-seen frame IDs. A failed
 batch returns nothing and does not change reader state. A very short clip may not have enough
 distinct frames for an 8-frame survey; do not duplicate frames to fill the batch. The evaluation
-exclusion rule still needs to be frozen. The caller must connect this check to the controller
-before committing a new observation; that integration is not implemented yet.
+exclusion rule still needs to be frozen. The observation session performs this check before committing a batch.
 
 Images use a 448-pixel long side and a rounded short side, with RGB conversion and Lanczos
 resizing. There is no crop or padding. The short side is not forced to a multiple of 32;
@@ -38,10 +37,7 @@ model-processor alignment and pixel limits are still pending. Rotation metadata 
 pixel-aspect-ratio sources have not been validated; use ordinary square-pixel, upright clips
 for now and check benchmark source formats before evaluation.
 
-This is a simple reference reader: it scans once to index timestamps, stores only that index,
-then scans again for each requested batch. It keeps resized images only for the requested
-frames. It may decode intervening frames, but those frames never reach the VLM. This is slower
-than indexed seeking; include all decoding time in future latency reports. The file must stay
+The reader indexes presentation times from packets and seeks to keyframes. If a timestamp cannot be verified it falls back to sequential decoding. Only requested frames enter the prompt. Question latency includes indexing and decoding. The file must stay
 unchanged during a session (size/modification time are checked; this is not a content hash).
 
 Tests create lossless colored clips locally and check exact frame selection, uneven timestamps,
