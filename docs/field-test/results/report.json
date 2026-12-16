@@ -1,0 +1,201 @@
+{
+  "run_id": "field-six",
+  "baseline": "Uniform-24",
+  "questions": 6,
+  "methods": {
+    "Uniform-24": {
+      "correct": 2,
+      "accuracy": 0.3333333333333333,
+      "questions": 6,
+      "answered": 6,
+      "failed": 0,
+      "frames_observed": {
+        "n": 6,
+        "mean": 24,
+        "median": 24.0,
+        "p95": 24
+      },
+      "calls": {
+        "n": 6,
+        "mean": 1,
+        "median": 1.0,
+        "p95": 1
+      },
+      "input_tokens": {
+        "n": 6,
+        "mean": 3530.5,
+        "median": 3532.5,
+        "p95": 3600
+      },
+      "output_tokens": {
+        "n": 6,
+        "mean": 32.5,
+        "median": 31.5,
+        "p95": 41
+      },
+      "visual_tokens": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95": null
+      },
+      "model_latency_ms": {
+        "n": 6,
+        "mean": 47001.68744449987,
+        "median": 48316.99831249989,
+        "p95": 52282.27912500006
+      },
+      "question_latency_ms": {
+        "n": 6,
+        "mean": 48566.43470149978,
+        "median": 49911.05237500006,
+        "p95": 53752.497292000044
+      },
+      "selection_ms": {
+        "n": 6,
+        "mean": 1435.3028401663626,
+        "median": 1510.1045204996808,
+        "p95": 1974.5178749999468
+      },
+      "clip_encoder_ms": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95": null
+      },
+      "early_stop_rate": 0.0,
+      "unique_frames_answered": {
+        "n": 6,
+        "mean": 24,
+        "median": 24.0,
+        "p95": 24
+      },
+      "mean_image_presentations": 24
+    },
+    "Adaptive-24": {
+      "correct": 2,
+      "accuracy": 0.3333333333333333,
+      "questions": 6,
+      "answered": 6,
+      "failed": 0,
+      "frames_observed": {
+        "n": 6,
+        "mean": 10.666666666666666,
+        "median": 8.0,
+        "p95": 24
+      },
+      "calls": {
+        "n": 6,
+        "mean": 1.3333333333333333,
+        "median": 1.0,
+        "p95": 3
+      },
+      "input_tokens": {
+        "n": 6,
+        "mean": 2542,
+        "median": 1481.0,
+        "p95": 7921
+      },
+      "output_tokens": {
+        "n": 6,
+        "mean": 50.333333333333336,
+        "median": 30.0,
+        "p95": 156
+      },
+      "visual_tokens": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95": null
+      },
+      "model_latency_ms": {
+        "n": 6,
+        "mean": 35713.64501383368,
+        "median": 20692.732083000465,
+        "p95": 116218.3014580014
+      },
+      "question_latency_ms": {
+        "n": 6,
+        "mean": 36449.14844416674,
+        "median": 21076.35533299981,
+        "p95": 118115.54979100038
+      },
+      "selection_ms": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95": null
+      },
+      "clip_encoder_ms": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95": null
+      },
+      "early_stop_rate": 0.8333333333333334,
+      "unique_frames_answered": {
+        "n": 6,
+        "mean": 10.666666666666666,
+        "median": 8.0,
+        "p95": 24
+      },
+      "mean_image_presentations": 14.666666666666666
+    }
+  },
+  "comparisons_vs_baseline": {
+    "Adaptive-24": {
+      "schema_version": 1,
+      "provenance_verified": false,
+      "question_ids": [
+        "496-1",
+        "647-1",
+        "314-1",
+        "634-1",
+        "522-1",
+        "673-1"
+      ],
+      "question_count": 6,
+      "video_count": 6,
+      "effect_direction": "adaptive_minus_baseline",
+      "accuracy_units": "proportion",
+      "bootstrap": {
+        "samples": 10000,
+        "seed": 128,
+        "confidence": 0.95
+      },
+      "baseline": {
+        "run_id": "field-six",
+        "method": "Uniform-24",
+        "correct": 2,
+        "failed": 0,
+        "accuracy": 0.3333333333333333
+      },
+      "adaptive": {
+        "run_id": "field-six",
+        "method": "Adaptive-24",
+        "correct": 2,
+        "failed": 0,
+        "accuracy": 0.3333333333333333
+      },
+      "paired": {
+        "accuracy_delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "discordant_a_only": 0,
+        "discordant_b_only": 0,
+        "mcnemar_p_value": 1.0
+      },
+      "video_cluster": {
+        "accuracy_delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "video_count": 6,
+        "question_count": 6
+      },
+      "video_cluster_unavailable_reason": null
+    }
+  },
+  "run_metadata_sha256": "6920574078ff9765b2e08525bd2d35a59f7a1a088e454da194eb4b15e37f181b",
+  "scoring_manifest_sha256": "a8c756a0d3df6b1188a5ca99da3259c2d677f939806e6d0e5d0fbfb82b1f5a44",
+  "note": "Failures count as incorrect. Secondary comparisons are exploratory. Provenance is recorded, not independently certified."
+}

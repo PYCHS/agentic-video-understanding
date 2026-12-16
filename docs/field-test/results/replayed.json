@@ -1,0 +1,144 @@
+[
+  {
+    "question_id": "496-1",
+    "method": "Uniform-24",
+    "calls": [
+      {
+        "images": 24,
+        "input_tokens": 3530,
+        "visual_tokens": 2688
+      }
+    ]
+  },
+  {
+    "question_id": "496-1",
+    "method": "Adaptive-24",
+    "calls": [
+      {
+        "images": 8,
+        "input_tokens": 1486,
+        "visual_tokens": 896
+      }
+    ]
+  },
+  {
+    "question_id": "647-1",
+    "method": "Uniform-24",
+    "calls": [
+      {
+        "images": 24,
+        "input_tokens": 3554,
+        "visual_tokens": 2688
+      }
+    ]
+  },
+  {
+    "question_id": "647-1",
+    "method": "Adaptive-24",
+    "calls": [
+      {
+        "images": 8,
+        "input_tokens": 1497,
+        "visual_tokens": 896
+      }
+    ]
+  },
+  {
+    "question_id": "314-1",
+    "method": "Uniform-24",
+    "calls": [
+      {
+        "images": 24,
+        "input_tokens": 3479,
+        "visual_tokens": 2688
+      }
+    ]
+  },
+  {
+    "question_id": "314-1",
+    "method": "Adaptive-24",
+    "calls": [
+      {
+        "images": 8,
+        "input_tokens": 1435,
+        "visual_tokens": 896
+      }
+    ]
+  },
+  {
+    "question_id": "634-1",
+    "method": "Uniform-24",
+    "calls": [
+      {
+        "images": 24,
+        "input_tokens": 3600,
+        "visual_tokens": 2688
+      }
+    ]
+  },
+  {
+    "question_id": "634-1",
+    "method": "Adaptive-24",
+    "calls": [
+      {
+        "images": 8,
+        "input_tokens": 1543,
+        "visual_tokens": 896
+      },
+      {
+        "images": 16,
+        "input_tokens": 2633,
+        "visual_tokens": 1792
+      },
+      {
+        "images": 24,
+        "input_tokens": 3745,
+        "visual_tokens": 2688
+      }
+    ]
+  },
+  {
+    "question_id": "522-1",
+    "method": "Uniform-24",
+    "calls": [
+      {
+        "images": 24,
+        "input_tokens": 3485,
+        "visual_tokens": 2688
+      }
+    ]
+  },
+  {
+    "question_id": "522-1",
+    "method": "Adaptive-24",
+    "calls": [
+      {
+        "images": 8,
+        "input_tokens": 1437,
+        "visual_tokens": 896
+      }
+    ]
+  },
+  {
+    "question_id": "673-1",
+    "method": "Uniform-24",
+    "calls": [
+      {
+        "images": 24,
+        "input_tokens": 3535,
+        "visual_tokens": 2688
+      }
+    ]
+  },
+  {
+    "question_id": "673-1",
+    "method": "Adaptive-24",
+    "calls": [
+      {
+        "images": 8,
+        "input_tokens": 1476,
+        "visual_tokens": 896
+      }
+    ]
+  }
+]

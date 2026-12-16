@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="869" viewBox="0 0 960 869">
+<rect width="100%" height="100%" fill="#fbfcfa"/>
+<g font-family="Arial, sans-serif" fill="#1b3448">
+<text x="28" y="36" font-size="22" font-weight="bold">Where did each method look?</text>
+<text x="28" y="64" font-size="14">Each line spans one video. Blue marks the first pass, orange marks extra frames. Rings show final citations.</text>
+<text x="726" y="94" font-size="13">Unique / shown</text><text x="866" y="94" font-size="13">Outcome</text>
+<text x="28" y="112" font-weight="bold" font-size="15">496-1   ·   4.4 min</text>
+<text x="28" y="151" font-size="14">Uniform-24</text>
+<path d="M165 146H698" stroke="#aabdc7"/>
+<path d="M176.05 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M198.29 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M220.46 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M242.70 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M264.87 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M287.11 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M309.35 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M331.52 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M353.76 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M375.94 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M398.17 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M420.35 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M442.59 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M464.76 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M487.00 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M509.17 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M531.41 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M553.58 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M575.82 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M598.06 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M620.23 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M642.47 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M664.64 138v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M686.88 138v16" stroke="#176987" stroke-width="2.7"/>
+<circle cx="287.11" cy="146" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<circle cx="420.35" cy="146" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<circle cx="509.17" cy="146" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<text x="745" y="151" font-size="14">24 / 24</text>
+<text x="866" y="151" font-size="14">Wrong</text>
+<text x="28" y="190" font-size="14">Adaptive-24</text>
+<path d="M165 185H698" stroke="#aabdc7"/>
+<path d="M198.29 177v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M264.87 177v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M331.52 177v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M398.17 177v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M464.76 177v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M531.41 177v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M598.06 177v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M664.64 177v16" stroke="#176987" stroke-width="2.7"/>
+<circle cx="264.87" cy="185" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<circle cx="531.41" cy="185" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<text x="745" y="190" font-size="14">8 / 8</text>
+<text x="866" y="190" font-size="14">Wrong</text>
+<text x="28" y="237" font-weight="bold" font-size="15">647-1   ·   30.2 min</text>
+<text x="28" y="276" font-size="14">Uniform-24</text>
+<path d="M165 271H698" stroke="#aabdc7"/>
+<path d="M176.10 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M198.31 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M220.52 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M242.72 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M264.93 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M287.14 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M309.35 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M331.56 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M353.77 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M375.97 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M398.18 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M420.39 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M442.60 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M464.81 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M487.02 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M509.22 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M531.43 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M553.64 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M575.85 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M598.06 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M620.27 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M642.47 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M664.68 263v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M686.89 263v16" stroke="#176987" stroke-width="2.7"/>
+<circle cx="264.93" cy="271" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<circle cx="553.64" cy="271" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<circle cx="642.47" cy="271" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<text x="745" y="276" font-size="14">24 / 24</text>
+<text x="866" y="276" font-size="14">Wrong</text>
+<text x="28" y="315" font-size="14">Adaptive-24</text>
+<path d="M165 310H698" stroke="#aabdc7"/>
+<path d="M198.31 302v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M264.93 302v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M331.56 302v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M398.18 302v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M464.81 302v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M531.43 302v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M598.06 302v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M664.68 302v16" stroke="#176987" stroke-width="2.7"/>
+<circle cx="264.93" cy="310" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<circle cx="598.06" cy="310" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<text x="745" y="315" font-size="14">8 / 8</text>
+<text x="866" y="315" font-size="14">Wrong</text>
+<text x="28" y="362" font-weight="bold" font-size="15">314-1   ·   4.4 min</text>
+<text x="28" y="401" font-size="14">Uniform-24</text>
+<path d="M165 396H698" stroke="#aabdc7"/>
+<path d="M176.05 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M198.28 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M220.52 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M242.68 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M264.92 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M287.08 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M309.32 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M331.55 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M353.72 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M375.95 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M398.18 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M420.35 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M442.58 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M464.75 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M486.98 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M509.22 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M531.38 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M553.62 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M575.85 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M598.02 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M620.25 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M642.42 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M664.65 388v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M686.88 388v16" stroke="#176987" stroke-width="2.7"/>
+<circle cx="686.88" cy="396" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<text x="745" y="401" font-size="14">24 / 24</text>
+<text x="866" y="401" font-size="14">Correct</text>
+<text x="28" y="440" font-size="14">Adaptive-24</text>
+<path d="M165 435H698" stroke="#aabdc7"/>
+<path d="M198.28 427v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M264.92 427v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M331.55 427v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M398.18 427v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M464.75 427v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M531.38 427v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M598.02 427v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M664.65 427v16" stroke="#176987" stroke-width="2.7"/>
+<circle cx="198.28" cy="435" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<text x="745" y="440" font-size="14">8 / 8</text>
+<text x="866" y="440" font-size="14">Correct</text>
+<text x="28" y="487" font-weight="bold" font-size="15">634-1   ·   30.5 min</text>
+<text x="28" y="526" font-size="14">Uniform-24</text>
+<path d="M165 521H698" stroke="#aabdc7"/>
+<path d="M176.10 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M198.31 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M220.52 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M242.72 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M264.93 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M287.14 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M309.35 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M331.56 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M353.77 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M375.97 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M398.18 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M420.39 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M442.60 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M464.81 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M487.02 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M509.22 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M531.43 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M553.64 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M575.85 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M598.06 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M620.27 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M642.47 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M664.68 513v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M686.89 513v16" stroke="#176987" stroke-width="2.7"/>
+<circle cx="220.52" cy="521" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<text x="745" y="526" font-size="14">24 / 24</text>
+<text x="866" y="526" font-size="14">Correct</text>
+<text x="28" y="565" font-size="14">Adaptive-24</text>
+<path d="M165 560H698" stroke="#aabdc7"/>
+<path d="M198.31 552v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M264.93 552v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M331.56 552v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M398.18 552v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M464.81 552v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M531.43 552v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M598.06 552v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M664.68 552v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M168.09 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M168.45 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M168.82 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M169.18 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M169.55 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M169.91 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M170.28 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M170.64 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M535.52 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M543.81 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M552.11 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M560.41 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M568.71 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M577.02 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M585.32 552v16" stroke="#d56129" stroke-width="2.7"/>
+<path d="M593.62 552v16" stroke="#d56129" stroke-width="2.7"/>
+<circle cx="464.81" cy="560" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<text x="745" y="565" font-size="14">24 / 48</text>
+<text x="866" y="565" font-size="14">Correct</text>
+<text x="28" y="612" font-weight="bold" font-size="15">522-1   ·   8.1 min</text>
+<text x="28" y="651" font-size="14">Uniform-24</text>
+<path d="M165 646H698" stroke="#aabdc7"/>
+<path d="M176.08 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M198.29 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M220.50 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M242.71 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M264.92 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M287.12 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M309.33 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M331.54 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M353.75 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M375.96 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M398.17 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M420.37 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M442.58 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M464.79 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M487.00 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M509.21 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M531.42 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M553.62 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M575.83 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M598.04 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M620.25 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M642.46 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M664.67 638v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M686.87 638v16" stroke="#176987" stroke-width="2.7"/>
+<circle cx="509.21" cy="646" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<text x="745" y="651" font-size="14">24 / 24</text>
+<text x="866" y="651" font-size="14">Wrong</text>
+<text x="28" y="690" font-size="14">Adaptive-24</text>
+<path d="M165 685H698" stroke="#aabdc7"/>
+<path d="M198.29 677v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M264.92 677v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M331.54 677v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M398.17 677v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M464.79 677v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M531.42 677v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M598.04 677v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M664.67 677v16" stroke="#176987" stroke-width="2.7"/>
+<circle cx="531.42" cy="685" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<text x="745" y="690" font-size="14">8 / 8</text>
+<text x="866" y="690" font-size="14">Wrong</text>
+<text x="28" y="737" font-weight="bold" font-size="15">673-1   ·   39.8 min</text>
+<text x="28" y="776" font-size="14">Uniform-24</text>
+<path d="M165 771H698" stroke="#aabdc7"/>
+<path d="M176.10 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M198.31 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M220.52 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M242.72 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M264.93 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M287.14 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M309.35 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M331.56 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M353.77 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M375.97 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M398.18 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M420.39 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M442.60 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M464.81 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M487.02 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M509.22 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M531.43 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M553.64 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M575.85 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M598.06 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M620.27 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M642.47 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M664.68 763v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M686.89 763v16" stroke="#176987" stroke-width="2.7"/>
+<circle cx="487.02" cy="771" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<circle cx="509.22" cy="771" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<circle cx="531.43" cy="771" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<circle cx="553.64" cy="771" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<circle cx="575.85" cy="771" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<text x="745" y="776" font-size="14">24 / 24</text>
+<text x="866" y="776" font-size="14">Wrong</text>
+<text x="28" y="815" font-size="14">Adaptive-24</text>
+<path d="M165 810H698" stroke="#aabdc7"/>
+<path d="M198.31 802v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M264.93 802v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M331.56 802v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M398.18 802v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M464.81 802v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M531.43 802v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M598.06 802v16" stroke="#176987" stroke-width="2.7"/>
+<path d="M664.68 802v16" stroke="#176987" stroke-width="2.7"/>
+<circle cx="264.93" cy="810" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<circle cx="531.43" cy="810" r="10" fill="none" stroke="#1b3448" stroke-width="1.4"/>
+<text x="745" y="815" font-size="14">8 / 8</text>
+<text x="866" y="815" font-size="14">Wrong</text>
+</g></svg>
