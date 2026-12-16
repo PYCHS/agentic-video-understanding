@@ -1,0 +1,55 @@
+{
+  "revision": "ead1408f75b618502df9a1d8e0950166bf0a2a0b",
+  "parquet_sha256": "7fffab8ed38ecc2f9f0eca4c44d8a11636f0ee96116ede83580c8b9ae0faf986",
+  "videos": {
+    "026dzf-vc5g.mp4": {
+      "start": 0,
+      "stop": 6023096,
+      "compressed": 6023022,
+      "size": 6208352,
+      "sha256": "72a386d17777f8adfea283d89b8077346226757e066466a558c76777fa04b68b"
+    },
+    "0Jbc3Ah4EIc.mp4": {
+      "start": 1564004847,
+      "stop": 1679627497,
+      "compressed": 115622576,
+      "size": 116256178,
+      "sha256": "6c3b5b6671c9d761f345207938b10200802eedda1fcc46fcf34321f9e8b9a4b6"
+    },
+    "0ag_Qi5OEd0.mp4": {
+      "start": 215353161,
+      "stop": 250522044,
+      "compressed": 35168809,
+      "size": 35380606,
+      "sha256": "d61ae332d7176f61c71217fe012dd0f648feec09683785c57ec3432d7c81789a"
+    },
+    "0ncLRRLvdfk.mp4": {
+      "start": 2603006307,
+      "stop": 2716299305,
+      "compressed": 113292924,
+      "size": 114017212,
+      "sha256": "247a4ecb2d40b93f3a6fe49724d66a469d1519ce62b5fe898b8ee7696597128c"
+    },
+    "0w4OTD4L0GQ.mp4": {
+      "start": 3127420481,
+      "stop": 3211107488,
+      "compressed": 83686933,
+      "size": 84746591,
+      "sha256": "06607f2913cb40dd209dd5a3b23a17e55d5ec6d3abe14553c3329d279f834b13"
+    },
+    "1pHkv4KUiFY.mp4": {
+      "start": 5042195514,
+      "stop": 5063050083,
+      "compressed": 20854483,
+      "size": 20947255,
+      "sha256": "af66b0b5cf06b3d18aa622a23912109c5ffc0a0194d36c59d2400c7283d04385"
+    },
+    "1uqupftxFOM.mp4": {
+      "start": 5159617906,
+      "stop": 5179374209,
+      "compressed": 19756217,
+      "size": 19849456,
+      "sha256": "30859a8f731b8a24129333e421bacc07676598f40a8f6fe27f1f1a1c42903f04"
+    }
+  }
+}
