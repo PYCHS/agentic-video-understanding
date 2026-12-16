@@ -47,8 +47,8 @@ def load_annotations(path):
     """Normalised rows: question_id, video_id, video_file_id, duration_group, question, options, answer."""
     path = Path(path)
     if path.suffix == '.parquet':
-        import pandas as pd  # optional dependency, only for parquet input
-        rows = pd.read_parquet(path).to_dict('records')
+        import pyarrow.parquet as pq
+        rows = pq.read_table(path).to_pylist()
     elif path.suffix == '.csv':
         rows = list(csv.DictReader(path.open(encoding='utf-8', newline='')))
     elif path.suffix == '.jsonl':

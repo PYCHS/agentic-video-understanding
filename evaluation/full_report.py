@@ -50,7 +50,7 @@ def method_costs(records, total):
         output_tokens=_stats([_call_total(r, 'output_tokens') for r in results]),
         visual_tokens=_stats([_call_total(r, 'visual_tokens') for r in results]),
         model_latency_ms=_stats([sum((c.get('response') or {}).get('latency_ms') or 0
-                                     for c in r['calls']) if r['calls'] else None
+                                     for c in r['calls']) if r['calls'] and all(c.get('response') for c in r['calls']) else None
                                  for r in results]),
         question_latency_ms=_stats([r['wall_latency_ms'] for r in results]),
         selection_ms=_stats([s.get('selection_latency_ms') for s in selection]),
@@ -66,9 +66,13 @@ def build_full_report(run_path, scoring_path, baseline='Uniform-24', samples=100
         raise ValueError('synthetic runs cannot be scored')
     gold, gold_sha = _load(Path(scoring_path))
     expected = {q['question_id']: q['video_id'] for q in metadata['questions']}
+    if not expected or len(expected) != len(metadata['questions']) or len(gold) != len(expected):
+        raise ValueError('duplicate or missing question IDs')
     if {q['question_id']: q['video_id'] for q in gold} != expected:
         raise ValueError('scoring manifest differs from run question/video IDs')
     methods = metadata['methods']
+    if len(set(methods)) != len(methods) or any(m not in METHODS for m in methods):
+        raise ValueError('invalid methods')
     if baseline not in methods:
         raise ValueError('baseline method missing from run')
     records, files = {}, {}
@@ -78,6 +82,14 @@ def build_full_report(run_path, scoring_path, baseline='Uniform-24', samples=100
         if len(records[method]) != len(expected):
             raise ValueError(f'{method}: {len(records[method])} records for {len(expected)} questions; '
                              'finish or resume the run before scoring')
+        seen = set()
+        for record in records[method]:
+            qid = record["question_id"]
+            if (qid in seen or qid not in expected or record["video_id"] != expected[qid]
+                    or record["run_id"] != metadata["run_id"] or record["method"] != method
+                    or record["synthetic"] is not False):
+                raise ValueError("record does not match run identity")
+            seen.add(qid)
     answer = {q['question_id']: q['answer'] for q in gold}
     table = {}
     for method in methods:
@@ -112,6 +124,8 @@ def to_markdown(report):
              '| Method | Acc. | Answered/Failed | Frames (mean) | Calls (mean) | Input tok | Output tok '
              '| Latency mean / p95 (s) | Early stop |', '|---|---:|---|---:|---:|---:|---:|---|---:|']
     for name, m in report['methods'].items():
+        early = m["early_stop_rate"]
+        early_text = "—" if early is None else f"{early*100:.0f}%"
         lines.append(
             f"| {name} | {m['accuracy']*100:.1f}% ({m['correct']}/{m['questions']}) "
             f"| {m['answered']}/{m['failed']} | {_f(m['frames_observed']['mean'])} "
@@ -119,7 +133,7 @@ def to_markdown(report):
             f"| {_f(m['output_tokens']['mean'], 0)} "
             f"| {_f(None if m['question_latency_ms']['mean'] is None else m['question_latency_ms']['mean']/1000)}"
             f" / {_f(None if m['question_latency_ms']['p95'] is None else m['question_latency_ms']['p95']/1000)} "
-            f"| {'—' if m['early_stop_rate'] is None else f'{m['early_stop_rate']*100:.0f}%'} |")
+            f"| {early_text} |")
     lines += ['', '## Paired difference vs ' + report['baseline'] + ' (method − baseline, pp)', '',
               '| Method | Diff (pp) | 95% CI (question bootstrap) | 95% CI (video cluster) | McNemar (method-only / baseline-only), p |',
               '|---|---:|---|---|---|']

@@ -89,3 +89,10 @@ class ReportTests(unittest.TestCase):
                 provenance={}, reader_factory=Reader)
         rows, summary = analyse(out, self.root/'gold.json', 'Uniform-24')
         self.assertEqual(summary['categories'], {'failed:decision:decision_rejected': 4})
+
+
+def test_missing_response_has_unknown_model_latency():
+    from evaluation.full_report import method_costs
+    record = dict(result=dict(status='failed', calls=[dict(response=None)],
+                               observations=[], wall_latency_ms=0.2))
+    assert method_costs([record], 1)['model_latency_ms']['n'] == 0

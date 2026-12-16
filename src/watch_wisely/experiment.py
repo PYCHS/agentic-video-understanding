@@ -155,9 +155,15 @@ def execute(questions, backend, output, *, run_id, methods, provenance,
         from .video import VideoReader
         reader_factory = VideoReader
     # Hash inputs before creating output or making any inference calls.
-    hashes = {str(q.video_path): sha256_file(q.video_path) for q in questions}
+    hashes = {}
+    by_id = {}
+    for q in questions:
+        if q.video_path not in hashes:
+            hashes[q.video_path] = sha256_file(q.video_path)
+        if by_id.setdefault(q.video_id, hashes[q.video_path]) != hashes[q.video_path]:
+            raise ValueError('conflicting input files for one video ID')
     metadata = dict(schema_version=1, run_id=run_id, methods=list(methods), synthetic=synthetic,
-                    provenance=provenance, video_sha256=hashes,
+                    provenance=provenance, video_sha256=by_id,
                     questions=[dict(question_id=q.question_id, video_id=q.video_id) for q in questions])
     encoded = json.dumps(metadata, indent=2, allow_nan=False) + '\n'
     output = Path(output)
@@ -173,7 +179,13 @@ def execute(questions, backend, output, *, run_id, methods, provenance,
         for method in methods:
             target = output / method / f'{index:06d}.json'
             if resume and target.exists():
-                status = json.loads(target.read_text(encoding='utf-8'))['result']['status']
+                saved = json.loads(target.read_text(encoding='utf-8'))
+                identity = dict(run_id=run_id, question_id=question.question_id,
+                                video_id=question.video_id, method=method)
+                if (saved.get('synthetic') is not synthetic
+                        or any(saved.get(k) != v for k, v in identity.items())):
+                    raise ValueError('cannot resume: saved record identity mismatch')
+                status = saved['result']['status']
                 counts[status] += 1
                 continue
             started = perf_counter()
@@ -193,7 +205,7 @@ def execute(questions, backend, output, *, run_id, methods, provenance,
                 result = RunResult('failed', None, f'{type(exc).__name__}: {exc}', 'survey',
                                    (), (), (perf_counter()-started)*1000)
             result = replace(result, wall_latency_ms=(perf_counter()-started)*1000)
-            if sha256_file(question.video_path) != hashes[str(question.video_path)]:
+            if sha256_file(question.video_path) != hashes[question.video_path]:
                 raise ValueError('video changed during experiment; discard this run')
             write_question_result(target, result,
                 run_id=run_id, question_id=question.question_id, video_id=question.video_id,
